@@ -118,7 +118,9 @@ function visible() {
     const d = daysLeft(o.deadline);
     return d === null ? 1e9 : d < 0 ? 1e8 - d : d;
   };
+  const isDone = (o) => !!o.closed || (daysLeft(o.deadline) !== null && daysLeft(o.deadline) < 0);
   list.sort((a, b) => {
+    if (isDone(a) !== isDone(b)) return isDone(a) ? 1 : -1;
     if (!!b.sponsored !== !!a.sponsored) return a.sponsored ? -1 : 1;
     if (state.sort === "deadline") return rank(a) - rank(b);
     return (b.added || "").localeCompare(a.added || "");
@@ -130,7 +132,7 @@ function card(src) {
   const t = T[state.lang];
   const o = view(src);
   const dl = daysLeft(o.deadline);
-  const isClosed = dl !== null && dl < 0;
+  const isClosed = !!src.closed || (dl !== null && dl < 0);
   const c = el("article", { class: "card" + (isClosed ? " closed" : ""), "data-type": o.type });
   const pills = el("div", { class: "pills" });
   if (o.sponsored) pills.appendChild(el("span", { class: "pill sponsor", text: t.sponsored }));
