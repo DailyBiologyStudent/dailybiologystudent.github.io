@@ -106,10 +106,14 @@ function buildDishes() {
   });
 }
 
+function view(o) {
+  return state.lang === "en" && o.en ? Object.assign({}, o, o.en) : o;
+}
+
 function visible() {
   const q = state.q.trim().toLowerCase();
   const list = OFFERS.filter((o) => (state.type === "all" || o.type === state.type) &&
-    (!q || [o.title, o.org, o.place, o.note, (o.tags || []).join(" ")].join(" ").toLowerCase().includes(q)));
+    (!q || [o, o.en || {}].map((v) => [v.title, v.org, v.place, v.note, (v.tags || []).join(" ")].join(" ")).join(" ").toLowerCase().includes(q)));
   const rank = (o) => {
     const d = daysLeft(o.deadline);
     return d === null ? 1e9 : d < 0 ? 1e8 - d : d;
@@ -122,8 +126,9 @@ function visible() {
   return list;
 }
 
-function card(o) {
+function card(src) {
   const t = T[state.lang];
+  const o = view(src);
   const dl = daysLeft(o.deadline);
   const isClosed = dl !== null && dl < 0;
   const c = el("article", { class: "card" + (isClosed ? " closed" : ""), "data-type": o.type });
