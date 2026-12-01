@@ -6,6 +6,7 @@
    link: full https:// address of the official page or file
    Remove "sample: true" from real entries. */
 const OFFERS = [
+  { type: "job", title: "Paid quality control internship", org: "SCANDIMAR SA (food industry)", place: "Mohammedia, Zone Industrielle Sud-Ouest", deadline: "", added: "2026-12-01", tags: ["Internship", "Paid", "Quality control", "Food industry", "Bac+2 / Bac+3"], note: "Paid internship under a school agreement. Open to Bac+2 or Bac+3 students in quality, food processing, biology or a similar field. Tasks include checking raw materials and finished products, following hygiene and good manufacturing practices, and tracking non-conformities.", link: "https://www.linkedin.com/jobs/view/4493671323/" },
   { type: "job", title: "Research assistant, plant molecular biology", org: "Example Research Institute", place: "Rabat", deadline: "2027-02-15", added: "2026-11-28", tags: ["Lab", "PCR", "Full time"], note: "Two-year contract. Master's degree in biology or biotechnology required.", link: "#", sample: true },
   { type: "job", title: "Biology teacher, secondary school", org: "Example Private School", place: "Casablanca", deadline: "2027-01-20", added: "2026-11-20", tags: ["Teaching", "French"], note: "Teaching licence preferred. Start in February.", link: "#", sample: true },
   { type: "job", title: "Junior bioinformatician (R)", org: "Example Biotech", place: "Remote", deadline: "2026-11-30", added: "2026-11-10", tags: ["R", "Data", "Remote"], note: "Experience with RNA-seq or similar data is a plus.", link: "#", sample: true },
