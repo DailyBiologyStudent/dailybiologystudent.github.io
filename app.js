@@ -44,9 +44,19 @@ const T = {
     foot: "Vérifie toujours les détails et les dates sur la page officielle avant de postuler."
   }
 };
+T.dar = Object.assign({}, T.fr, {
+  follow: "T abonnaw f Instagram",
+  h1: "Ktachef chno moumkin dir",
+  lead: "Khdma, Stage, Les offres dial Licence, Master o Doctorat, les concours, les exams l9dam, les cours dial les etudiants d biologie f Mghrib. Khtar chno khask, chouf akhir ajal o df3 f la page officiel.",
+  cta: "9lb ela l offre l mounassiba lik",
+  catsTitle: "Chno khassek?",
+  kinds: { job: "Khdma", internship: "Stage", licence: "Licence", master: "Master", phd: "Doctorat", concours: "Les concours", exam: "Les exams l9dam", course: "Les cours" },
+  kind1: { job: "Khdma", internship: "Stage", licence: "Licence", master: "Master", phd: "Doctorat", concours: "Concours", exam: "Exam l9dam", course: "Cours" },
+  foot: "Chouf akhir ajal o df3 f la page officiel."
+});
 const KINDS = ["job", "internship", "licence", "master", "phd", "concours", "exam", "course"];
 const state = { lang: "en", type: "all", q: "", sort: "new" };
-try { const s = localStorage.getItem("dbs-lang"); if (s === "fr" || s === "en") state.lang = s; } catch (e) {}
+try { const s = localStorage.getItem("dbs-lang"); if (s === "fr" || s === "en" || s === "dar") state.lang = s; } catch (e) {}
 
 const $ = (id) => document.getElementById(id);
 function el(tag, props, kids) {
@@ -67,12 +77,12 @@ function daysLeft(deadline) {
 }
 function fmt(deadline) {
   const [y, m, d] = deadline.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(state.lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(y, m - 1, d).toLocaleDateString(state.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "short", year: "numeric" });
 }
 
 function applyI18n() {
   const t = T[state.lang];
-  document.documentElement.lang = state.lang;
+  document.documentElement.lang = state.lang === "dar" ? "ary-Latn" : state.lang;
   document.querySelectorAll("[data-i18n]").forEach((n) => { const v = t[n.dataset.i18n]; if (typeof v === "string") n.textContent = v; });
   document.querySelectorAll("[data-i18n-ph]").forEach((n) => { n.placeholder = t[n.dataset.i18nPh]; });
   $("sort").options[0].textContent = t.sortNew;
