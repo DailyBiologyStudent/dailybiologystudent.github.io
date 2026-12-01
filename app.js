@@ -85,9 +85,7 @@ function buildDishes() {
   const box = $("dishes");
   box.textContent = "";
   KINDS.forEach((k) => {
-    const n = OFFERS.filter((o) => o.type === k).length;
     const b = el("button", { class: "dish", type: "button", "data-type": k, "aria-pressed": String(state.type === k) }, [
-      el("span", { class: "dish-count", text: String(n) }),
       el("span", { class: "dish-label", text: t.kinds[k] })
     ]);
     b.addEventListener("click", () => { state.type = state.type === k ? "all" : k; render(); });

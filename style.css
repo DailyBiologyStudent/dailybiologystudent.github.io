@@ -94,7 +94,7 @@ button { font: inherit; color: inherit; }
 .dish[data-type="course"] { --kind: var(--c-course); }
 .dish:hover { transform: translateY(-2px); }
 .dish-count { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1; color: var(--kind); font-variant-numeric: tabular-nums; }
-.dish-label { font-weight: 700; font-size: .82rem; line-height: 1.15; overflow-wrap: anywhere; }
+.dish-label { font-weight: 700; font-size: 1rem; line-height: 1.15; overflow-wrap: anywhere; }
 .dish[aria-pressed="true"] { background: var(--kind); color: #fff; }
 .dish[aria-pressed="true"] .dish-count { color: #fff; }
 
@@ -157,8 +157,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
 @media (max-width: 420px) {
   .grid { grid-template-columns: 1fr; }
   .dishes { gap: 8px; }
-  .dish-label { font-size: .72rem; }
-  .dish-count { font-size: 1.2rem; }
+  .dish-label { font-size: .78rem; }
   .top-actions .btn { padding: 8px 12px; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
