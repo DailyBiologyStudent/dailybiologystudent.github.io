@@ -52,7 +52,8 @@ T.dar = Object.assign({}, T.fr, {
   catsTitle: "Chno khassek?",
   kinds: { job: "Khdma", internship: "Stage", licence: "Licence", master: "Master", phd: "Doctorat", concours: "Les concours", exam: "Les exams l9dam", course: "Les cours" },
   kind1: { job: "Khdma", internship: "Stage", licence: "Licence", master: "Master", phd: "Doctorat", concours: "Concours", exam: "Exam l9dam", course: "Cours" },
-  shareP: "Bghito t partagiw meaya chi offre sifto li msg f Instagram.",
+  shareH: "Bghito t partagiw meaya chi offre / exam sifto li msg f Instagram",
+  shareP: "",
   shareBtn: "Twasslo meaya f Instagram",
   foot: "Chouf akhir ajal o df3 f la page officiel."
 });
