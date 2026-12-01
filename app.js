@@ -58,7 +58,7 @@ T.dar = Object.assign({}, T.fr, {
   foot: "Chouf akhir ajal o df3 f la page officiel."
 });
 const KINDS = ["job", "internship", "licence", "master", "phd", "concours", "exam", "course"];
-const state = { lang: "en", type: "all", q: "", sort: "new" };
+const state = { lang: "dar", type: "all", q: "", sort: "new" };
 try { const s = localStorage.getItem("dbs-lang"); if (s === "fr" || s === "en" || s === "dar") state.lang = s; } catch (e) {}
 
 const $ = (id) => document.getElementById(id);
