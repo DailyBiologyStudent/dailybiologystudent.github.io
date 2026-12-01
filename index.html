@@ -4,61 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Daily Biology Student</title>
-<meta name="description" content="Jobs, Masters, PhDs and old exams for biology students, shared by @dailybiologystudent.">
+<meta name="description" content="Jobs, internships, Licence, Master and PhD offers, concours, old exams and courses for biology students in Morocco.">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="#top"><img class="logo" src="assets/logo.png" alt="" width="48" height="48" onerror="this.remove()"><span class="dot" aria-hidden="true"></span>@dailybiologystudent</a>
+  <div class="wrap top-row">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="favicon.png" alt="" width="44" height="44">
+      <span class="brand-name">Daily Biology Student</span>
+    </a>
     <div class="top-actions">
-      <button class="btn" id="lang" type="button" aria-label="Switch language">FR</button>
-      <a class="btn primary" id="follow" href="https://www.instagram.com/dailybiologystudent/" target="_blank" rel="noopener">Follow on Instagram</a>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="btn primary" id="follow" href="https://www.instagram.com/dailybiologystudent/" target="_blank" rel="noopener" data-i18n="follow">Follow on Instagram</a>
     </div>
   </div>
 </header>
 
 <main id="top">
-  <div class="wrap">
-    <section class="intro">
-      <h1 data-i18n="h1">Jobs, Masters, PhDs and <mark>old exams</mark> for biology students</h1>
-      <p data-i18n="lead">Every offer and every past exam I share on Instagram, in one place you can search and filter. Check the deadline, then apply through the original link.</p>
-      <div class="counts" id="counts" aria-live="polite"></div>
-    </section>
-  </div>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 data-i18n="h1">Find your next step in biology</h1>
+        <p class="lead" data-i18n="lead">Jobs, internships, Licence, Master and PhD offers, concours, old exams and courses for biology students in Morocco. Pick a category, check the deadline, apply on the official page.</p>
+        <div class="cta-row">
+          <a class="btn primary big" href="#browse" data-i18n="cta">Browse offers</a>
+          <a class="btn big" href="#submit" data-i18n="cta2">Share an offer</a>
+        </div>
+      </div>
+      <div class="hero-logo" aria-hidden="true">
+        <img src="assets/logo.png" alt="" width="420" height="420">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cats" id="browse" aria-labelledby="catsTitle">
+    <h2 id="catsTitle" data-i18n="catsTitle">What are you looking for?</h2>
+    <div class="dishes" id="dishes" role="group" aria-label="Categories"></div>
+  </section>
 
   <div class="bar">
-    <div class="wrap">
-      <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
-      <div class="tools">
-        <input id="q" type="search" autocomplete="off" data-i18n-ph="search" placeholder="Search title, university, topic">
-        <select id="sort" aria-label="Sort">
-          <option value="new" data-i18n="sortNew">Newest first</option>
-          <option value="deadline" data-i18n="sortDeadline">Closest deadline</option>
-        </select>
-      </div>
+    <div class="wrap bar-row">
+      <input id="q" type="search" autocomplete="off" data-i18n-ph="search" placeholder="Search title, university, topic" aria-label="Search">
+      <select id="sort" aria-label="Sort">
+        <option value="new" data-i18n="sortNew">Newest first</option>
+        <option value="deadline" data-i18n="sortDeadline">Closest deadline</option>
+      </select>
     </div>
   </div>
 
   <div class="wrap">
-    <p class="sample-note" id="sampleNote" hidden data-i18n="sample">These are sample listings so you can see the layout. Replace them in the OFFERS list at the top of the page script.</p>
+    <div class="results-row">
+      <p id="resultCount" class="result-count" aria-live="polite"></p>
+      <button class="link-btn" id="clear" type="button" hidden data-i18n="clear">Show everything</button>
+    </div>
+    <p class="sample-note" id="sampleNote" hidden data-i18n="sample">Listings marked "Example" are samples that show the layout. Replace them in offers.js.</p>
     <section class="grid" id="grid" aria-live="polite"></section>
 
     <section class="share" id="submit">
-      <h2 data-i18n="shareH">Found an offer or an exam others need?</h2>
-      <p data-i18n="shareP">Send it to me by Instagram DM with the link and the deadline. I check each one before it goes on the site.</p>
-      <a class="btn" href="https://www.instagram.com/dailybiologystudent/" target="_blank" rel="noopener" data-i18n="shareBtn">Message me on Instagram</a>
+      <div>
+        <h2 data-i18n="shareH">Found an offer or an exam others need?</h2>
+        <p data-i18n="shareP">Send it to me by Instagram DM with the link and the deadline. I check each one before it goes on the site.</p>
+      </div>
+      <a class="btn primary big" href="https://www.instagram.com/dailybiologystudent/" target="_blank" rel="noopener" data-i18n="shareBtn">Message me on Instagram</a>
     </section>
   </div>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div class="wrap foot-row">
     <span>@dailybiologystudent</span>
     <span data-i18n="foot">Always confirm details and deadlines on the official page before applying.</span>
   </div>
